@@ -47,6 +47,26 @@ jobs:
           p.write_text(s)
           PY
 
+      - name: Install Android NDK with retry
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          NDK_DIR="$ANDROID_SDK_ROOT/ndk/28.2.13676358"
+          rm -rf "$NDK_DIR"
+          for attempt in 1 2 3; do
+            echo "Installing Android NDK (attempt $attempt/3)..."
+            if yes | "$SDKMANAGER" --install "ndk;28.2.13676358"; then
+              break
+            fi
+            rm -rf "$NDK_DIR"
+            if [ "$attempt" -eq 3 ]; then
+              echo "NDK installation failed after 3 attempts."
+              exit 1
+            fi
+            sleep 15
+          done
+          test -d "$NDK_DIR"
+
       - name: Install dependencies
         working-directory: mobile
         run: flutter pub get
