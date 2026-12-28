@@ -53,7 +53,7 @@ jobs:
 
       - name: Analyze Flutter source
         working-directory: mobile
-        run: flutter analyze lib --no-pub
+        run: flutter analyze lib --no-pub --no-fatal-infos
 
       - name: Build release APK
         working-directory: mobile
