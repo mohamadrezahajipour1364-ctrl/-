@@ -31,22 +31,29 @@ jobs:
             flutter create --platforms=android --org com.ramstore .
           fi
 
-      - name: Enable network access
+      - name: Configure Android permissions
         working-directory: mobile
         run: |
           python3 - <<'PY'
           from pathlib import Path
           p = Path('android/app/src/main/AndroidManifest.xml')
           s = p.read_text()
-          permission = '<uses-permission android:name="android.permission.INTERNET"/>'
-          if permission not in s:
-              s = s.replace('<application', permission + '\n    <application', 1)
+          for permission in [
+              '<uses-permission android:name="android.permission.INTERNET"/>',
+              '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>',
+          ]:
+              if permission not in s:
+                  s = s.replace('<application', permission + '\\n    <application', 1)
           p.write_text(s)
           PY
 
       - name: Install dependencies
         working-directory: mobile
         run: flutter pub get
+
+      - name: Analyze Flutter source
+        working-directory: mobile
+        run: flutter analyze --no-pub
 
       - name: Build release APK
         working-directory: mobile
@@ -59,6 +66,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ram-store-release-apk
+          name: ram-store-test-apk
           path: mobile/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+          retention-days: 14
