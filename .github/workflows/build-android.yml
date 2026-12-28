@@ -57,11 +57,8 @@ jobs:
 
       - name: Build release APK
         working-directory: mobile
-        env:
-          RAMSTORE_API: ${{ vars.RAMSTORE_API }}
         run: |
-          API_URL="${RAMSTORE_API:-https://YOUR-DOMAIN.example/ramstore/api/apps.php}"
-          flutter build apk --release --dart-define=RAMSTORE_API="$API_URL"
+          flutter build apk --release
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
