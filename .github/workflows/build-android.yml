@@ -55,7 +55,7 @@ jobs:
           rm -rf "$NDK_DIR"
           for attempt in 1 2 3; do
             echo "Installing Android NDK (attempt $attempt/3)..."
-            if yes | "$SDKMANAGER" --install "ndk;28.2.13676358"; then
+            if "$SDKMANAGER" --install "ndk;28.2.13676358"; then
               break
             fi
             rm -rf "$NDK_DIR"
