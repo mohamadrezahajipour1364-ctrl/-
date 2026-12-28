@@ -8,7 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 const String apiUrl = String.fromEnvironment(
   'RAMSTORE_API',
-  defaultValue: 'https://YOUR-DOMAIN.example/ramstore/api/apps.php',
+  defaultValue: 'https://raw.githubusercontent.com/mohamadrezahajipour1364-ctrl/-/main/catalog/apps.json',
 );
 
 void main() => runApp(const RamStoreApp());
@@ -76,9 +76,6 @@ class _StoreHomePageState extends State<StoreHomePage> {
   }
 
   Future<List<StoreApp>> loadApps() async {
-    if (apiUrl.contains('YOUR-DOMAIN')) {
-      throw Exception('آدرس API هنوز تنظیم نشده است.');
-    }
     final response = await http
         .get(Uri.parse(apiUrl), headers: {'Accept': 'application/json'})
         .timeout(const Duration(seconds: 20));
